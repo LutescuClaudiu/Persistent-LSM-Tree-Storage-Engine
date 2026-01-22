@@ -1,0 +1,328 @@
+[0/1] Re-running CMake...-- Configuring done (1.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: C:/Users/lutes/CLionProjects/untitled/cmake-build-debug
+[1/8] Building CXX object CMakeFiles/untitled.dir/src/wal.cpp.obj
+FAILED: CMakeFiles/untitled.dir/src/wal.cpp.obj
+C:\PROGRA~1\JETBRA~1\CLION2~1.1\bin\mingw\bin\G__~1.EXE  -IC:/Users/lutes/CLionProjects/untitled/include -g -std=gnu++20 -fdiagnostics-color=always -MD -MT CMakeFiles/untitled.dir/src/wal.cpp.obj -MF CMakeFiles\untitled.dir\src\wal.cpp.obj.d -o CMakeFiles/untitled.dir/src/wal.cpp.obj -c C:/Users/lutes/CLionProjects/untitled/src/wal.cpp
+In file included from C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:1:
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:6: warning: elaborated-type-specifier for a scoped enum must not use the 'class' keyword
+    8 | enum class OpType : uint8_t {
+      | ~~~~ ^~~~~
+      |      -----
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:19: error: found ':' in nested-name-specifier, expected '::'
+    8 | enum class OpType : uint8_t {
+      |                   ^
+      |                   ::
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:12: error: 'OpType' has not been declared
+    8 | enum class OpType : uint8_t {
+      |            ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:29: error: expected unqualified-id before '{' token
+    8 | enum class OpType : uint8_t {
+      |                             ^
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:14:5: error: 'OpType' does not name a type
+   14 |     OpType type;
+      |     ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:24:17: error: 'OpType' has not been declared
+   24 |     void append(OpType type, const std::string& key, const std::string& value = "");
+      |                 ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:14:6: error: variable or field 'append' declared void
+   14 | void WAL::append(OpType type, const std::string& key, const std::string& value) {
+      |      ^~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:14:18: error: 'OpType' was not declared in this scope
+   14 | void WAL::append(OpType type, const std::string& key, const std::string& value) {
+      |                  ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:14:31: error: expected primary-expression before 'const'
+   14 | void WAL::append(OpType type, const std::string& key, const std::string& value) {
+      |                               ^~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:14:55: error: expected primary-expression before 'const'
+   14 | void WAL::append(OpType type, const std::string& key, const std::string& value) {
+      |                                                       ^~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp: In member function 'std::vector<LogEntry> WAL::recover()':
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:36:9: error: 'uint8_t' was not declared in this scope
+   36 |         uint8_t op;
+      |         ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:3:1: note: 'uint8_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+    2 | #include <iostream>
+  +++ |+#include <cstdint>
+    3 |
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:37:9: error: 'uint32_t' was not declared in this scope
+   37 |         uint32_t key_len, val_len;
+      |         ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:37:9: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:39:47: error: 'op' was not declared in this scope
+   39 |         if (!in.read(reinterpret_cast<char*>(&op), sizeof(op))) break;
+      |                                               ^~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:40:15: error: 'struct LogEntry' has no member named 'type'
+   40 |         entry.type = static_cast<OpType>(op);
+      |               ^~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:40:34: error: 'OpType' does not name a type
+   40 |         entry.type = static_cast<OpType>(op);
+      |                                  ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:40:42: error: 'op' was not declared in this scope
+   40 |         entry.type = static_cast<OpType>(op);
+      |                                          ^~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:42:47: error: 'key_len' was not declared in this scope
+   42 |         if (!in.read(reinterpret_cast<char*>(&key_len), sizeof(key_len))) break;
+      |                                               ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:43:26: error: 'key_len' was not declared in this scope
+   43 |         entry.key.resize(key_len);
+      |                          ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:46:47: error: 'val_len' was not declared in this scope
+   46 |         if (!in.read(reinterpret_cast<char*>(&val_len), sizeof(val_len))) break;
+      |                                               ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/wal.cpp:47:28: error: 'val_len' was not declared in this scope
+   47 |         entry.value.resize(val_len);
+      |                            ^~~~~~~
+[2/8] Building CXX object CMakeFiles/untitled.dir/src/sstable.cpp.obj
+FAILED: CMakeFiles/untitled.dir/src/sstable.cpp.obj
+C:\PROGRA~1\JETBRA~1\CLION2~1.1\bin\mingw\bin\G__~1.EXE  -IC:/Users/lutes/CLionProjects/untitled/include -g -std=gnu++20 -fdiagnostics-color=always -MD -MT CMakeFiles/untitled.dir/src/sstable.cpp.obj -MF CMakeFiles\untitled.dir\src\sstable.cpp.obj.d -o CMakeFiles/untitled.dir/src/sstable.cpp.obj -c C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp
+In file included from C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:1:
+C:/Users/lutes/CLionProjects/untitled/include/sstable.h:11:5: error: 'uint64_t' does not name a type
+   11 |     uint64_t offset;
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/sstable.h:8:1: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+    7 | #include <optional>
+  +++ |+#include <cstdint>
+    8 |
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp: In static member function 'static std::string SSTable::write(const std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> >&, const std::string&)':
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:10:9: error: 'uint64_t' was not declared in this scope
+   10 |         uint64_t offset = out.tellp();
+      |         ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:4:1: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+    3 | #include <algorithm>
+  +++ |+#include <cstdint>
+    4 |
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:11:31: error: 'offset' was not declared in this scope; did you mean 'off_t'?
+   11 |         index.push_back({key, offset});
+      |                               ^~~~~~
+      |                               off_t
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:11:24: error: no matching function for call to 'std::vector<IndexEntry>::push_back(<brace-enclosed initializer list>)'
+   11 |         index.push_back({key, offset});
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+In file included from C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/vector:66,
+                 from C:/Users/lutes/CLionProjects/untitled/include/sstable.h:5:
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1276:7: note: candidate: 'constexpr void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = IndexEntry; _Alloc = std::allocator<IndexEntry>; value_type = IndexEntry]'
+ 1276 |       push_back(const value_type& __x)
+      |       ^~~~~~~~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1276:35: note:   no known conversion for argument 1 from '<brace-enclosed initializer list>' to 'const std::vector<IndexEntry>::value_type&' {aka 'const IndexEntry&'}
+ 1276 |       push_back(const value_type& __x)
+      |                 ~~~~~~~~~~~~~~~~~~^~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1293:7: note: candidate: 'constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = IndexEntry; _Alloc = std::allocator<IndexEntry>; value_type = IndexEntry]'
+ 1293 |       push_back(value_type&& __x)
+      |       ^~~~~~~~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1293:30: note:   no known conversion for argument 1 from '<brace-enclosed initializer list>' to 'std::vector<IndexEntry>::value_type&&' {aka 'IndexEntry&&'}
+ 1293 |       push_back(value_type&& __x)
+      |                 ~~~~~~~~~~~~~^~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:13:9: error: 'uint32_t' was not declared in this scope
+   13 |         uint32_t key_len = key.size();
+      |         ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:13:9: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:14:17: error: expected ';' before 'val_len'
+   14 |         uint32_t val_len = value.size();
+      |                 ^~~~~~~~
+      |                 ;
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:15:50: error: 'key_len' was not declared in this scope
+   15 |         out.write(reinterpret_cast<const char*>(&key_len), sizeof(key_len));
+      |                                                  ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:17:50: error: 'val_len' was not declared in this scope; did you mean 'value'?
+   17 |         out.write(reinterpret_cast<const char*>(&val_len), sizeof(val_len));
+      |                                                  ^~~~~~~
+      |                                                  value
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:21:5: error: 'uint64_t' was not declared in this scope
+   21 |     uint64_t index_offset = out.tellp();
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:21:5: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:22:5: error: 'uint32_t' was not declared in this scope
+   22 |     uint32_t index_size = index.size();
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:22:5: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:24:17: error: expected ';' before 'key_len'
+   24 |         uint32_t key_len = entry.key.size();
+      |                 ^~~~~~~~
+      |                 ;
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:25:50: error: 'key_len' was not declared in this scope
+   25 |         out.write(reinterpret_cast<const char*>(&key_len), sizeof(key_len));
+      |                                                  ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:27:56: error: 'const struct IndexEntry' has no member named 'offset'
+   27 |         out.write(reinterpret_cast<const char*>(&entry.offset), sizeof(entry.offset));
+      |                                                        ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:27:78: error: 'const struct IndexEntry' has no member named 'offset'
+   27 |         out.write(reinterpret_cast<const char*>(&entry.offset), sizeof(entry.offset));
+      |                                                                              ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:29:46: error: 'index_offset' was not declared in this scope
+   29 |     out.write(reinterpret_cast<const char*>(&index_offset), sizeof(index_offset));
+      |                                              ^~~~~~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:30:46: error: 'index_size' was not declared in this scope
+   30 |     out.write(reinterpret_cast<const char*>(&index_size), sizeof(index_size));
+      |                                              ^~~~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp: In member function 'void SSTable::load_index()':
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:44:5: error: 'uint64_t' was not declared in this scope
+   44 |     uint64_t index_offset;
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:44:5: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:45:5: error: 'uint32_t' was not declared in this scope
+   45 |     uint32_t index_size;
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:45:5: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:46:38: error: 'index_offset' was not declared in this scope
+   46 |     in.read(reinterpret_cast<char*>(&index_offset), sizeof(index_offset));
+      |                                      ^~~~~~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:47:38: error: 'index_size' was not declared in this scope
+   47 |     in.read(reinterpret_cast<char*>(&index_size), sizeof(index_size));
+      |                                      ^~~~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:50:18: error: expected ';' before 'i'
+   50 |     for (uint32_t i = 0; i < index_size; ++i) {
+      |                  ^~
+      |                  ;
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:50:26: error: 'i' was not declared in this scope; did you mean 'in'?
+   50 |     for (uint32_t i = 0; i < index_size; ++i) {
+      |                          ^
+      |                          in
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:51:17: error: expected ';' before 'key_len'
+   51 |         uint32_t key_len;
+      |                 ^~~~~~~~
+      |                 ;
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:52:42: error: 'key_len' was not declared in this scope
+   52 |         in.read(reinterpret_cast<char*>(&key_len), sizeof(key_len));
+      |                                          ^~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:55:17: error: expected ';' before 'offset'
+   55 |         uint64_t offset;
+      |                 ^~~~~~~
+      |                 ;
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:56:42: error: 'offset' was not declared in this scope; did you mean 'off_t'?
+   56 |         in.read(reinterpret_cast<char*>(&offset), sizeof(offset));
+      |                                          ^~~~~~
+      |                                          off_t
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:57:24: error: no matching function for call to 'std::vector<IndexEntry>::push_back(<brace-enclosed initializer list>)'
+   57 |         index.push_back({key, offset});
+      |         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1276:7: note: candidate: 'constexpr void std::vector<_Tp, _Alloc>::push_back(const value_type&) [with _Tp = IndexEntry; _Alloc = std::allocator<IndexEntry>; value_type = IndexEntry]'
+ 1276 |       push_back(const value_type& __x)
+      |       ^~~~~~~~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1276:35: note:   no known conversion for argument 1 from '<brace-enclosed initializer list>' to 'const std::vector<IndexEntry>::value_type&' {aka 'const IndexEntry&'}
+ 1276 |       push_back(const value_type& __x)
+      |                 ~~~~~~~~~~~~~~~~~~^~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1293:7: note: candidate: 'constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = IndexEntry; _Alloc = std::allocator<IndexEntry>; value_type = IndexEntry]'
+ 1293 |       push_back(value_type&& __x)
+      |       ^~~~~~~~~
+C:/Program Files/JetBrains/CLion 2025.3.1.1/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/stl_vector.h:1293:30: note:   no known conversion for argument 1 from '<brace-enclosed initializer list>' to 'std::vector<IndexEntry>::value_type&&' {aka 'IndexEntry&&'}
+ 1293 |       push_back(value_type&& __x)
+      |                 ~~~~~~~~~~~~~^~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp: In member function 'std::optional<std::__cxx11::basic_string<char> > SSTable::get(const std::string&)':
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:68:22: error: 'struct IndexEntry' has no member named 'offset'
+   68 |         in.seekg(it->offset);
+      |                      ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:69:9: error: 'uint32_t' was not declared in this scope
+   69 |         uint32_t k_len, v_len;
+      |         ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:69:9: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:70:42: error: 'k_len' was not declared in this scope
+   70 |         in.read(reinterpret_cast<char*>(&k_len), sizeof(k_len));
+      |                                          ^~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:72:42: error: 'v_len' was not declared in this scope
+   72 |         in.read(reinterpret_cast<char*>(&v_len), sizeof(v_len));
+      |                                          ^~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp: In member function 'std::map<std::__cxx11::basic_string<char>, std::__cxx11::basic_string<char> > SSTable::read_all()':
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:86:24: error: 'const struct IndexEntry' has no member named 'offset'
+   86 |         in.seekg(entry.offset);
+      |                        ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:87:9: error: 'uint32_t' was not declared in this scope
+   87 |         uint32_t k_len, v_len;
+      |         ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:87:9: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:88:42: error: 'k_len' was not declared in this scope
+   88 |         in.read(reinterpret_cast<char*>(&k_len), sizeof(k_len));
+      |                                          ^~~~~
+C:/Users/lutes/CLionProjects/untitled/src/sstable.cpp:90:42: error: 'v_len' was not declared in this scope
+   90 |         in.read(reinterpret_cast<char*>(&v_len), sizeof(v_len));
+      |                                          ^~~~~
+[5/8] Building CXX object CMakeFiles/untitled.dir/main.cpp.obj
+FAILED: CMakeFiles/untitled.dir/main.cpp.obj
+C:\PROGRA~1\JETBRA~1\CLION2~1.1\bin\mingw\bin\G__~1.EXE  -IC:/Users/lutes/CLionProjects/untitled/include -g -std=gnu++20 -fdiagnostics-color=always -MD -MT CMakeFiles/untitled.dir/main.cpp.obj -MF CMakeFiles\untitled.dir\main.cpp.obj.d -o CMakeFiles/untitled.dir/main.cpp.obj -c C:/Users/lutes/CLionProjects/untitled/main.cpp
+In file included from C:/Users/lutes/CLionProjects/untitled/include/lsmtree.h:5,
+                 from C:/Users/lutes/CLionProjects/untitled/main.cpp:3:
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:6: warning: elaborated-type-specifier for a scoped enum must not use the 'class' keyword
+    8 | enum class OpType : uint8_t {
+      | ~~~~ ^~~~~
+      |      -----
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:19: error: found ':' in nested-name-specifier, expected '::'
+    8 | enum class OpType : uint8_t {
+      |                   ^
+      |                   ::
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:12: error: 'OpType' has not been declared
+    8 | enum class OpType : uint8_t {
+      |            ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:29: error: expected unqualified-id before '{' token
+    8 | enum class OpType : uint8_t {
+      |                             ^
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:14:5: error: 'OpType' does not name a type
+   14 |     OpType type;
+      |     ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:24:17: error: 'OpType' has not been declared
+   24 |     void append(OpType type, const std::string& key, const std::string& value = "");
+      |                 ^~~~~~
+In file included from C:/Users/lutes/CLionProjects/untitled/include/lsmtree.h:6:
+C:/Users/lutes/CLionProjects/untitled/include/sstable.h:11:5: error: 'uint64_t' does not name a type
+   11 |     uint64_t offset;
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/sstable.h:1:1: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+  +++ |+#include <cstdint>
+    1 | #ifndef SSTABLE_H
+[6/8] Building CXX object CMakeFiles/untitled.dir/src/lsmtree.cpp.obj
+FAILED: CMakeFiles/untitled.dir/src/lsmtree.cpp.obj
+C:\PROGRA~1\JETBRA~1\CLION2~1.1\bin\mingw\bin\G__~1.EXE  -IC:/Users/lutes/CLionProjects/untitled/include -g -std=gnu++20 -fdiagnostics-color=always -MD -MT CMakeFiles/untitled.dir/src/lsmtree.cpp.obj -MF CMakeFiles\untitled.dir\src\lsmtree.cpp.obj.d -o CMakeFiles/untitled.dir/src/lsmtree.cpp.obj -c C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp
+In file included from C:/Users/lutes/CLionProjects/untitled/include/lsmtree.h:5,
+                 from C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp:1:
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:6: warning: elaborated-type-specifier for a scoped enum must not use the 'class' keyword
+    8 | enum class OpType : uint8_t {
+      | ~~~~ ^~~~~
+      |      -----
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:19: error: found ':' in nested-name-specifier, expected '::'
+    8 | enum class OpType : uint8_t {
+      |                   ^
+      |                   ::
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:12: error: 'OpType' has not been declared
+    8 | enum class OpType : uint8_t {
+      |            ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:8:29: error: expected unqualified-id before '{' token
+    8 | enum class OpType : uint8_t {
+      |                             ^
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:14:5: error: 'OpType' does not name a type
+   14 |     OpType type;
+      |     ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/wal.h:24:17: error: 'OpType' has not been declared
+   24 |     void append(OpType type, const std::string& key, const std::string& value = "");
+      |                 ^~~~~~
+In file included from C:/Users/lutes/CLionProjects/untitled/include/lsmtree.h:6:
+C:/Users/lutes/CLionProjects/untitled/include/sstable.h:11:5: error: 'uint64_t' does not name a type
+   11 |     uint64_t offset;
+      |     ^~~~~~~~
+C:/Users/lutes/CLionProjects/untitled/include/sstable.h:1:1: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+  +++ |+#include <cstdint>
+    1 | #ifndef SSTABLE_H
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp: In member function 'void LSMTree::put(const std::string&, const std::string&)':
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp:19:16: error: 'OpType' has not been declared
+   19 |     wal.append(OpType::PUT, key, value);
+      |                ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp: In member function 'void LSMTree::remove(const std::string&)':
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp:28:16: error: 'OpType' has not been declared
+   28 |     wal.append(OpType::DELETE, key);
+      |                ^~~~~~
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp: In member function 'void LSMTree::recover_wal()':
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp:109:19: error: 'const struct LogEntry' has no member named 'type'
+  109 |         if (entry.type == OpType::PUT) {
+      |                   ^~~~
+C:/Users/lutes/CLionProjects/untitled/src/lsmtree.cpp:109:27: error: 'OpType' has not been declared
+  109 |         if (entry.type == OpType::PUT) {
+      |                           ^~~~~~
+ninja: build stopped: subcommand failed.
+& : The term '.\cmake-build-debug\untitled.exe' is not recognized as the name
+of a cmdlet, function, script file, or operable program. Check the spelling of
+the name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:54
++ ... ake-build-debug --target untitled; & .\cmake-build-debug\untitled.exe
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.\cmake-build-debug\untitled.ex
+   e:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
